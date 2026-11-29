@@ -2,5 +2,25 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "schedule": [
+    "before 5am on monday"
+  ],
+  "minimumReleaseAge": "7 days",
+  "assignees": [
+    "dtorannpu"
+  ],
+  "packageRules": [
+    {
+      "description": "Group OpenTelemetry crates",
+      "matchManagers": [
+        "cargo"
+      ],
+      "matchPackageNames": [
+        "opentelemetry{/,}**",
+        "tracing-opentelemetry"
+      ],
+      "groupName": "opentelemetry"
+    }
   ]
 }
